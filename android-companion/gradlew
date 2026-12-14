@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+set -eu
+
+APP_HOME=$(cd -- "$(dirname -- "$0")" && pwd)
+WRAPPER_JAR="$APP_HOME/gradle/wrapper/gradle-wrapper.jar"
+
+if [ -f "$WRAPPER_JAR" ]; then
+  JAVACMD="${JAVA_HOME:+$JAVA_HOME/bin/}java"
+  exec "$JAVACMD" -Xmx64m -Xms64m -Dorg.gradle.appname="gradlew" -classpath "$WRAPPER_JAR" org.gradle.wrapper.GradleWrapperMain "$@"
+fi
+
+if command -v gradle >/dev/null 2>&1; then
+  exec gradle "$@"
+fi
+
+echo "ERROR: gradle-wrapper.jar not found and global 'gradle' is not installed." >&2
+echo "Run 'gradle wrapper --gradle-version 8.9' inside android-companion/ or open android-companion/ in Android Studio to generate the wrapper and run assembleDebug." >&2
+exit 1

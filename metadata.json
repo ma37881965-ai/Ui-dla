@@ -1,0 +1,8 @@
+{
+  "name": "Remix DLS AI Assistant",
+  "description": "AI vision tactical assistant for Dream League Soccer that analyzes gameplay screenshots, detects ball and player positions, and recommends actions with Bengali explanations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

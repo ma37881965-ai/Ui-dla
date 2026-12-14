@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DLS Bridge Companion</string>
+    <string name="accessibility_service_desc">Executes humanized multi-touch tactical gestures from the paired DLS AI Assistant bridge on the screen.</string>
+</resources>
